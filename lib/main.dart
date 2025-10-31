@@ -111,6 +111,27 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Future<void> _signup() async {
+    print('🟢 Signup button clicked');
+    try {
+      final frontegg = FronteggProvider.of(context);
+      print('🟢 Got Frontegg instance, calling directLogin with signup URL...');
+
+      // Use directLogin with the signup URL path
+      await frontegg.directLogin(
+        url: 'https://app-g5ko0h87dcay.us.frontegg.com/oauth/account/sign-up',
+      );
+
+      print('🟢 Signup flow completed');
+      // State listener will handle the update automatically
+    } catch (e) {
+      print('🔴 Signup error: $e');
+      if (mounted) {
+        _showError('Signup failed: $e');
+      }
+    }
+  }
+
   Future<void> _logout() async {
     try {
       final frontegg = FronteggProvider.of(context);
@@ -166,20 +187,29 @@ class _HomePageState extends State<HomePage> {
         ),
         const SizedBox(height: 16),
         const Text(
-          'Please log in to continue',
+          'Create an account or sign in to continue',
           style: TextStyle(fontSize: 16, color: Colors.grey),
         ),
         const SizedBox(height: 32),
         ElevatedButton.icon(
-          onPressed: _login,
-          icon: const Icon(Icons.login),
+          onPressed: _signup,
+          icon: const Icon(Icons.person_add),
           label: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-            child: Text('Login with Frontegg'),
+            child: Text('Sign Up with Frontegg'),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.blue,
             foregroundColor: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextButton.icon(
+          onPressed: _login,
+          icon: const Icon(Icons.login),
+          label: const Text('Already have an account? Sign In'),
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.blue,
           ),
         ),
       ],
